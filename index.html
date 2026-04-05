@@ -65,7 +65,6 @@ let currentQuestion = 0;
 let totalScore = 0;
 let specialPhrase = "";
 
-// Fix : le score max normal = 82, min = -41
 function clampScore(score){
     if(score > 82) return 82;
     if(score < -41) return -41;
@@ -96,15 +95,11 @@ function showQuestion(){
 function selectAnswer(index){
   const q = questions[currentQuestion];
 
-  // Piège Pokémon
   if(q.question.includes("cartes Pokémon") && index===2){ 
       document.body.innerHTML = "<h1 style='color:red;text-align:center;margin-top:50vh;'>💀 GAME OVER 💀</h1>";
-      setTimeout(()=>window.close(), 500); 
       return; 
   }
 
-
-  // Eva / gros front / trop parfaite
   else if(q.options[index].toLowerCase().includes("gros front")){
       specialPhrase = "T'as comme même un problème avec les gros front comme celui d'Eva 😅";
   } 
@@ -112,18 +107,16 @@ function selectAnswer(index){
       specialPhrase = "Je sais que c'est toi Eva ou peut être que t'as été corrompue par Eva, résiste à tout prix s'il te plait ! 😱";
   }
 
-  // Dernière question personnage principal
   else if(q.question.includes("personnage principal")){
-      if(index===1){ // Osrin comme perso principal
+      if(index===1){
           specialPhrase = "Ne t'en fais pas personnage secondaire au moins tu connais le personnage principal 😎";
-      } else if(index===0){ // le joueur dit que c'est lui
+      } else if(index===0){
           specialPhrase = "N'essaye pas de résister, tu sais que Osrin est le personnage principal 😅";
       } 
   }
 
-  // Score normal uniquement
   totalScore += q.score[index];
-  totalScore = clampScore(totalScore); // On force max/min
+  totalScore = clampScore(totalScore);
 
   currentQuestion++;
   if(currentQuestion < questions.length){
@@ -138,17 +131,26 @@ function showResult(){
   document.getElementById("result-screen").style.display="block";
   let text="";
 
-  // Cas score max / min
-  if(totalScore === 78) text="Bravo ton score est 78! OUI ! Merci Osrin du futur d'avoir fait le questionnaire, t'es vraiment le meilleur! 😎😎😎";specialPhrase = "";
-  else if(totalScore === -41) text="Alors comment dire... T'as eu -41 🤣🤣🤣! J'ai jamais vu une aussi grosse merde 🤣🤣🤣!";
+  if(totalScore === 78){
+    text="Bravo ton score est 78! OUI ! Merci Osrin du futur d'avoir fait le questionnaire, t'es vraiment le meilleur! 😎😎😎";
+    specialPhrase = "";
+  }
+  else if(totalScore === -41){
+    text="Alors comment dire... T'as eu -41 🤣🤣🤣! J'ai jamais vu une aussi grosse merde 🤣🤣🤣!";
+  }
+  else if(totalScore > 50){
+    text="Comment c'est possible! Ah oui t'étais à côté du créateur ! 😎";
+  }
+  else if(totalScore > 35){
+    text="Bonne tactique tu as su un peu près qui est le meilleur ! 🙂";
+  }
+  else if(totalScore > 20){
+    text="OH c'est incroyable! Non en fait c'est guez. 😐";
+  }
+  else if(totalScore > -41){
+    text="C'est pas grave t'es juste une grosse merde 😅";
+  }
 
-  // Autres scores
-  else if(totalScore > 50) text="Comment c'est possible! Ah oui t'étais à côté du créateur ! 😎";
-  else if(totalScore > 35) text="Bonne tactique tu as su un peu près qui est le meilleur ! 🙂";
-  else if(totalScore > 20) text="OH c'est incroyable! Non en fait c'est guez. 😐";
-  else if(totalScore > -41) text="C'est pas grave t'es juste une grosse merde 😅";
-
-  // Ajoute la phrase spéciale si elle existe
   if(specialPhrase) text += "\n" + specialPhrase;
 
   document.getElementById("result-text").textContent = text;
